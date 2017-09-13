@@ -76,11 +76,31 @@
 	// for (Result rr : scanner) {
 	//   System.out.println("Found row: " + rr);
 	// }
-	} finally {
-            // Make sure you close your scanners when you are done!
-            // Thats why we have it inside a try/finally clause
-            scanner.close();
-	}
+    } finally {
+        // Make sure you close your scanners when you are done!
+        // Thats why we have it inside a try/finally clause
+        scanner.close();
+    }
+```
+
+### 5. 删除
+```
+    //删除表中的数据
+    public void deleteTable(Connection connection, TableName tableName) throws IOException {
+        Admin admin = null;
+        try {
+            admin = connection.getAdmin();
+            if (admin.tableExists(tableName)) {
+                //必须先disable, 再delete
+                admin.disableTable(tableName);
+                admin.deleteTable(tableName);
+            }
+        } finally {
+            if(admin!=null) {
+                admin.close();
+            }
+        }
+    }
 ```
 
 ### 完整示例代码
@@ -159,4 +179,8 @@ public class HBaseGuideClient {
     }
 }
 ```
+
+## 参考资料
+[Data Model](https://hbase.apache.org/book.html#datamodel) <br>
+[API Docs](https://hbase.apache.org/1.2/apidocs/org/apache/hadoop/hbase/client/package-summary.html)
 
